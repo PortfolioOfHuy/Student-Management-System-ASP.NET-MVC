@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quản lý điểm THPT</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StudentManagerForTHPT.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-area="" asp-controller="Home" asp-action="Index">
+                    Quản lý điểm THPT
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        </li>
+
+                        <!-- QUẢN LÝ -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navManage" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Quản lý
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navManage">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Classes" asp-action="Index">Lớp học</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Subjects" asp-action="Index">Môn học</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Students" asp-action="Index">Học sinh</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Conducts" asp-action="Index">Hạnh kiểm</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- ĐIỂM & BÁO CÁO -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navScores" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Điểm & báo cáo
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navScores">
+                                <!-- Thay classId/subjectId mặc định cho phù hợp -->
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Scores" asp-action="Entry"
+                                       asp-route-classId="1" asp-route-subjectId="1"
+                                       asp-route-semester="HK1" asp-route-schoolYear="2024-2025">
+                                        Nhập điểm
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Scores" asp-action="ClassSummary"
+                                       asp-route-classId="1" asp-route-semester="HK1" asp-route-schoolYear="2024-2025">
+                                        Tổng kết lớp
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Scores" asp-action="Promotion"
+                                       asp-route-classId="1" asp-route-semester="HK1" asp-route-schoolYear="2024-2025">
+                                        Xét lên lớp
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                    </ul>
+
+                    <!-- LIÊN KẾT PHỤ -->
+                    <ul class="navbar-nav ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <div class="container my-3">
+        @if (IsSectionDefined("PageHeader"))
+        {
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                @RenderSection("PageHeader", required: false)
+            </div>
+        }
+
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-top py-3">
+        <div class="container d-flex justify-content-between small text-muted">
+            <span>&copy; @DateTime.Now.Year - Quản lý điểm THPT</span>
+            <span>
+                <a asp-controller="Home" asp-action="Privacy" class="link-secondary text-decoration-none">Privacy</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

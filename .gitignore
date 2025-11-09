@@ -1,0 +1,99 @@
+# ------------ OS ------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ------------ IDEs / Tools ------------
+# Visual Studio / Build
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / ReSharper
+.idea/
+*.sln.iml
+.ReSharper*/
+*_Resharper.*/
+*.DotSettings.user
+
+# VS Code (bỏ qua cài đặt máy cá nhân)
+.vscode/
+
+# ------------ .NET / ASP.NET Core ------------
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+logs/
+artifacts/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+.coverage/
+.coverlet/
+BenchmarkDotNet.Artifacts/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/packages/
+
+# Publish
+publish/
+dist/
+
+# EF Core
+# (Giữ lại Migrations để theo dõi lược đồ DB)
+# Migrations/**/ModelSnapshot.cs có thể commit bình thường
+# Nếu bạn muốn bỏ snapshot thì mở dòng dưới:
+# *ModelSnapshot.cs
+
+# LibMan (thư viện front-end)
+# Nếu dùng libman.json để restore, có thể bỏ qua thư mục lib:
+wwwroot/lib/
+
+# Node (nếu có front-end)
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Secrets & cấu hình cục bộ
+appsettings.*.local.json
+*.secrets.json
+secrets.json
+.env
+.env.*.local
+*.pubxml.user
+# (Giữ appsettings.json và appsettings.Development.json trong repo nếu không chứa secret)
+
+# IIS / hosting
+iisnode/
+_PublishTemp/
+*.pubxml  # Nếu publish profile có secret, cân nhắc ignore
+*.publishsettings
+
+# Images cache / others
+*.swp
+*.swm
+*.tmp
+*.bak
+*.orig
+*.log
+
+# JetBrains Rider caches
+/.fleet/

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudentManagerForTHPT.BLL/StudentManagerForTHPT.BLL.csproj" />
+  <Project Path="StudentManagerForTHPT.DAL/StudentManagerForTHPT.DAL.csproj" />
+  <Project Path="StudentManagerForTHPT.Domains/StudentManagerForTHPT.Domain.csproj" />
+  <Project Path="StudentManagerForTHPT.Web/StudentManagerForTHPT.Web.csproj" />
+</Solution>

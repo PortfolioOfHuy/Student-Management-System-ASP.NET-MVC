@@ -1,0 +1,65 @@
+﻿@model IEnumerable<dynamic>
+
+<h3 class="mb-3">Xét lên lớp – Lớp @ViewBag.ClassId</h3>
+
+<!-- Bộ lọc kỳ / năm -->
+<form method="get" class="row g-2 mb-3"
+      asp-action="Promotion"
+      asp-route-classId="@ViewBag.ClassId">
+    <div class="col-auto">
+        <select name="semester" class="form-select">
+            <option value="HK1" selected="@(ViewBag.Semester == "HK1")">HK1</option>
+            <option value="HK2" selected="@(ViewBag.Semester == "HK2")">HK2</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <input name="schoolYear" class="form-control" value="@ViewBag.SchoolYear" placeholder="2024-2025" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Lọc</button>
+    </div>
+</form>
+
+<p class="text-muted">Kỳ: <strong>@ViewBag.Semester</strong> – Năm học: <strong>@ViewBag.SchoolYear</strong></p>
+
+<table class="table table-bordered table-sm align-middle">
+    <thead>
+        <tr>
+            <th style="width:140px">Mã HS</th>
+            <th>Họ tên</th>
+            <th style="width:120px">TB HK</th>
+            <th style="width:180px">Xếp loại</th>
+            <th style="width:140px">Kết quả</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.Any() == true)
+        {
+            foreach (var r in Model)
+            {
+                // dynamic nên dùng var để lấy giá trị chuỗi
+                var avgTxt = r.Average == null ? "-" : string.Format("{0:0.00}", r.Average);
+                var result = (string)r.Result;
+                var badge = result.Contains("Được lên lớp", StringComparison.OrdinalIgnoreCase)
+                ? "badge bg-success"
+                : "badge bg-warning text-dark";
+
+                <tr>
+                    <td>@r.StudentCode</td>
+                    <td>@r.FullName</td>
+                    <td>@avgTxt</td>
+                    <td>@r.Rank</td>
+                    <td><span class="@badge">@result</span></td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="5" class="text-center text-muted">Chưa có dữ liệu.</td></tr>
+        }
+    </tbody>
+</table>
+
+<div class="mt-2 d-flex gap-2">
+    <a class="btn btn-outline-secondary" asp-controller="Classes" asp-action="Index">Quay lại danh sách lớp</a>
+</div>

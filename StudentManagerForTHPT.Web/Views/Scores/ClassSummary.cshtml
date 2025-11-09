@@ -1,0 +1,54 @@
+﻿@model IEnumerable<dynamic>
+
+<h3 class="mb-3">Tổng kết lớp @ViewBag.ClassId</h3>
+
+<!-- Bộ lọc kỳ / năm -->
+<form method="get" class="row g-2 mb-3"
+      asp-action="ClassSummary"
+      asp-route-classId="@ViewBag.ClassId">
+    <div class="col-auto">
+        <select name="semester" class="form-select">
+            <option value="HK1" selected="@(ViewBag.Semester == "HK1")">HK1</option>
+            <option value="HK2" selected="@(ViewBag.Semester == "HK2")">HK2</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <input name="schoolYear" class="form-control" value="@ViewBag.SchoolYear" placeholder="2024-2025" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Lọc</button>
+    </div>
+</form>
+
+<p class="text-muted">Kỳ: <strong>@ViewBag.Semester</strong> – Năm học: <strong>@ViewBag.SchoolYear</strong></p>
+
+<table class="table table-bordered table-sm align-middle">
+    <thead>
+        <tr>
+            <th style="width:140px">Mã HS</th>
+            <th>Họ tên</th>
+            <th style="width:140px">TB học kỳ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.Any() == true)
+        {
+            foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.StudentCode</td>
+                    <td>@r.FullName</td>
+                    <td>@(r.Average == null ? "-" : string.Format("{0:0.00}", r.Average))</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="3" class="text-center text-muted">Chưa có dữ liệu.</td></tr>
+        }
+    </tbody>
+</table>
+
+<div class="mt-2">
+    <a class="btn btn-outline-secondary" asp-controller="Classes" asp-action="Index">Quay lại danh sách lớp</a>
+</div>

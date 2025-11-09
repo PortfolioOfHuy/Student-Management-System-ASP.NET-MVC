@@ -1,0 +1,61 @@
+﻿@model ScoreEntryViewModel
+
+<h3>
+    Nhập điểm (Lớp @Model.ClassID - Môn @Model.SubjectID - @Model.Semester @Model.SchoolYear)
+</h3>
+
+<form asp-action="Entry" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="ClassID" />
+    <input type="hidden" asp-for="SubjectID" />
+    <input type="hidden" asp-for="Semester" />
+    <input type="hidden" asp-for="SchoolYear" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <table class="table table-sm table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Mã HS</th>
+                <th>Họ tên</th>
+                <th>TX</th>
+                <th>GK</th>
+                <th>CK</th>
+                <th>TB</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Rows.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model.Rows[i].StudentCode
+                        <input type="hidden" asp-for="Rows[i].StudentID" />
+                        <input type="hidden" asp-for="Rows[i].StudentCode" />
+                        <input type="hidden" asp-for="Rows[i].FullName" />
+                    </td>
+                    <td>@Model.Rows[i].FullName</td>
+                    <td>
+                        <input asp-for="Rows[i].RegularScore" class="form-control form-control-sm"
+                               type="number" min="0" max="10" step="0.01" />
+                        <span asp-validation-for="Rows[i].RegularScore" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Rows[i].MidtermScore" class="form-control form-control-sm"
+                               type="number" min="0" max="10" step="0.01" />
+                        <span asp-validation-for="Rows[i].MidtermScore" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="Rows[i].FinalScore" class="form-control form-control-sm"
+                               type="number" min="0" max="10" step="0.01" />
+                        <span asp-validation-for="Rows[i].FinalScore" class="text-danger"></span>
+                    </td>
+                    <td>@Model.Rows[i].SubjectAverage</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button class="btn btn-success">Lưu điểm</button>
+</form>
